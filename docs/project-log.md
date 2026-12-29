@@ -56,7 +56,34 @@
 
 **Next checkpoint:** Review and commit Terraform source and documentation, followed by DC01 and FS01 provisioning and PowerShell-based guest configuration.
 
+## 2026-12-29 — Phases 4–5: Domain infrastructure and access-control validation
 
+**Status:** Phase 4 core services completed; Phase 5 identity and access validation partially completed. Automation, JML and Group Policy remain outstanding.
+
+### Phase 4 — Active Directory, DNS and file-server foundation
+
+- Provisioned DC01 and FS01 as full clones of the approved Windows Server 2025 baseline, using Terraform-managed Proxmox VMs.
+- Completed guest setup, hostname configuration and fixed/reserved addressing without changing household DHCP/DNS defaults.
+- Installed AD DS and DNS; promoted DC01 to the first domain controller of an isolated lab forest at Windows Server 2025 functional level.
+- Configured the domain controller to use its own DNS service with upstream forwarding.
+- Verified internal host and LDAP SRV records, external DNS resolution, essential AD services, SYSVOL/NETLOGON and successful dcdiag Advertising, Services, SysVolCheck and NetLogons tests.
+- Joined FS01 to the domain and confirmed its secure channel.
+- Enabled and verified the QEMU Guest Agent on both permanent Windows VMs.
+- Installed File Server services and configured a separate, healthy 20 GiB NTFS data volume on FS01.
+
+**Storage/IaC exception:** Attempting to add an additional disk through the pinned Proxmox Terraform provider caused apply-time reconciliation to attempt removal of the inherited Windows boot disk. Proxmox rejected that action; subsequent checks confirmed the boot disk remained intact. The new data disk was instead attached through the Proxmox interface, and FS01's Terraform resource deliberately ignores disk changes. Disk configuration is therefore a documented manual-management exception; a clean Terraform plan does not validate disk drift for FS01.
+
+### Phase 5 — Identity and file access (in progress)
+
+- Created global and domain-local AD security groups following the AGDLP model for read/write and read-only access.
+- Configured an SMB test share on FS01 with explicit share permissions and NTFS ACLs, including access-based enumeration.
+- Created disposable RW, RO and no-access domain test users in a dedicated test OU.
+- Verified RW account access to read, create, modify and delete a test file.
+- Verified RO account access to read an existing file and denial of file creation.
+- Verified that the no-access account could not read the test file; share connection itself was established, so broader enumeration/creation-denial checks remain optional additional coverage.
+- Conducted access tests through authenticated SMB sessions from a separate management workstation.
+
+**Next checkpoint:** Convert the verified manual configuration into reviewed, repeatable PowerShell automation; implement and test JML workflows and at least one GPO; then proceed with operational health checks and supported backup/restore validation.
 
 ## Milestone status
 
@@ -66,8 +93,8 @@
 | 1 — Proxmox platform | Complete | Installation, upgrade, networking and storage validated |
 | 2 — Guest baseline | Complete | Windows Server 2025 Sysprepped and converted to template |
 | 3 — Terraform automation | Complete | Disposable VM created, modified and destroyed successfully |
-| 4 — Active Directory and DNS | Not started | — |
-| 5 — Identity, file services and GPO | Not started | — |
+| 4 — Active Directory and DNS | Complete | DC promotion, DNS, domain join and core services verified |
+| 5 — Identity, file services and GPO | In progress | AGDLP and SMB access tests passed; JML automation and GPO pending |
 | 6 — Operations and recovery | Not started | — |
 | 7 — Release | Not started | — |
 
