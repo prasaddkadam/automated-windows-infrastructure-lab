@@ -85,6 +85,30 @@
 
 **Next checkpoint:** Convert the verified manual configuration into reviewed, repeatable PowerShell automation; implement and test JML workflows and at least one GPO; then proceed with operational health checks and supported backup/restore validation.
 
+## 2027-01-01 — Phase 5: Identity lifecycle and Group Policy automation validated
+
+**Status:** Phase 5 core acceptance criteria complete. File-server share provisioning and disk attachment remain documented manual operations.
+
+### Automated configuration
+
+- Published three PowerShell scripts: `powershell/ad/Initialize-LabAD.ps1`, `powershell/ad/Invoke-LabUserLifecycle.ps1` and `powershell/ad/Initialize-LabGPO.ps1`.
+- Validated AD initialisation with `-WhatIf`, execution and repeated execution. Existing test OU, global/domain-local security groups, group scopes and AGDLP nesting were recognised without duplicate creation.
+- Validated the Joiner → Mover → Leaver workflow with a disposable lab identity: account creation and RW assignment; change from RW to RO with old membership removed; disablement and removal of both lab-access memberships.
+- Confirmed repeat Leaver processing completes without error, disabled account reprovisioning is refused, and repeated Joiner processing for an enabled test identity reconciles existing RO membership without recreation or another password prompt.
+- Validated GPO automation with `-WhatIf` and two normal executions. The member-server OU, baseline GPO, enabled GPO link and AutoPlay restriction were recognised without unnecessary changes.
+
+### Applied policy and file-service evidence
+
+- Scoped the baseline computer GPO to the member-server OU containing FS01, without linking it to the Domain Controllers OU.
+- Verified `gpresult /scope computer /r` on FS01 lists the lab member-server baseline GPO as applied from DC01.
+- Verified the computer policy sets the `NoDriveTypeAutoRun` DWORD to `255` on FS01.
+- Previously validated authenticated SMB access: RW user could read/create/modify/delete; RO user could read and was denied file creation; the no-access user was denied reading an existing file.
+- **Scope limitation:** SMB share creation, NTFS/share ACL configuration and the separate FS01 data disk were implemented manually and functionally tested, not yet automated. The no-access test established denied file reads, not denial of all possible share operations.
+
+**Source checkpoint:** Phase 4 Terraform resources and the three Phase 5 PowerShell scripts were committed and published to the default branch.
+
+**Next checkpoint:** Phase 6 — operational health checks, monitoring, backup and recovery verification.
+
 ## Milestone status
 
 | Phase | Status | Evidence |
@@ -94,7 +118,7 @@
 | 2 — Guest baseline | Complete | Windows Server 2025 Sysprepped and converted to template |
 | 3 — Terraform automation | Complete | Disposable VM created, modified and destroyed successfully |
 | 4 — Active Directory and DNS | Complete | DC promotion, DNS, domain join and core services verified |
-| 5 — Identity, file services and GPO | In progress | AGDLP and SMB access tests passed; JML automation and GPO pending |
+| 5 — Identity, file services and GPO | Complete | AD/JML and GPO automation validated; SMB permissions tested (share provisioning remains manual) |
 | 6 — Operations and recovery | Not started | — |
 | 7 — Release | Not started | — |
 
