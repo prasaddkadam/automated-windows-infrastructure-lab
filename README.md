@@ -61,6 +61,10 @@ The lab uses **Zabbix 8.0** to monitor the Proxmox VE hypervisor and its Windows
 
 **Operational boundaries:** PowerShell health checks are on-demand only. Backup/restore tests and failure simulations were explicitly excluded from this lab's release scope. Expected or noncritical alerts remain visible. Proxmox's temporary certificate-validation exception must be replaced with trusted TLS verification; the read-only monitoring account is not granted modification privileges for USB inventory checks.
 
+## On-demand Windows validation
+
+The read-only [Windows server health-check script](powershell/validation/Test-LabServerHealth.ps1) validates disk, AD/DNS and SMB health when manually executed on DC01 or FS01. It is not scheduled; see the [usage guide](powershell/validation/README.md) for prerequisites, checks and exit codes.
+
 ## Documentation
 
 - [Architecture, resource assumptions, and acceptance criteria](docs/architecture.md)
