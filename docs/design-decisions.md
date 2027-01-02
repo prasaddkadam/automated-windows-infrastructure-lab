@@ -4,7 +4,7 @@ This file records the agreed design and collaboration conventions. Changes requi
 
 ## ADR-001 — Single-node Proxmox VE
 
-**Decision:** Replace the existing standalone ESXi environment with Proxmox VE on the existing bare metal host. **Why:** A small single-node lab can practise VM administration and API-based provisioning without a paid virtualisation management layer or cluster complexity. **Trade-off:** One host and one internal disk are failure domains; backups and recovery evidence are mandatory.
+**Decision:** Replace the existing standalone ESXi environment with Proxmox VE on the existing bare metal host. **Why:** A small single-node lab can practise VM administration and API-based provisioning without a paid virtualisation management layer or cluster complexity. **Trade-off:** One host and one internal disk remain single points of failure; backup/restore validation is excluded from the agreed portfolio scope.
 
 ## ADR-002 — Separate provisioning and Windows configuration
 
@@ -12,7 +12,7 @@ This file records the agreed design and collaboration conventions. Changes requi
 
 ## ADR-003 — Minimum viable Windows infrastructure
 
-**Decision:** Start with DC01 and FS01. CLIENT01 is optional after measured resource headroom. No separate Linux automation VM or clustering in v1.0.0. **Why:** The physical machine has limited internal disk capacity; completion matters more than breadth.
+**Decision:** Start with DC01 and FS01. CLIENT01 is optional after measured resource headroom. A dedicated Linux monitoring VM is permitted; clustering remains out of scope. **Why:** The physical machine has limited internal disk capacity; completion matters more than breadth.
 
 ## ADR-004 — Public repository information controls
 
@@ -36,4 +36,14 @@ This file records the agreed design and collaboration conventions. Changes requi
 - Real home LAN addressing and final lab DNS namespace (not for public commits).
 - Windows Server edition/evaluation terms, initial template size, guest drivers and cloning mechanism.
 - Proxmox Terraform provider/version and scoped API authentication model.
-- Backup destination, retention and supported AD restoration runbook.
+- Future production-style backup/recovery design, outside the current lab scope.
+
+## ADR-008 — Zabbix monitoring and operational scope
+
+**Decision:** Deploy a dedicated Ubuntu monitoring guest with Zabbix Server and Agent 2, use active Zabbix agents for Windows guests, and use an official HTTP template with a dedicated read-only API token for Proxmox. The custom Windows health diagnostic is used on demand only, never scheduled.
+
+**Why:** Centralised infrastructure telemetry, service-state triggers and an alert-bearing dashboard provide demonstrable operations experience without introducing unnecessary failure simulation or recovery exercises.
+
+**Trade-offs and follow-ups:** ZABBIX01 was provisioned manually, not through Terraform. Non-critical lab alerts are retained for visibility; they do not imply active remediation. The current Proxmox HTTPS integration requires a temporary certificate-verification exception, which should be replaced by trusted CA validation. Granting `Sys.Modify` merely for a USB-count check is explicitly rejected.
+
+**Scope update:** Backup/restore validation and induced failure simulations are not mandatory project deliverables. Production recovery readiness must not be inferred from this lab.

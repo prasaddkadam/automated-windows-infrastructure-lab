@@ -119,6 +119,29 @@
 | 3 — Terraform automation | Complete | Disposable VM created, modified and destroyed successfully |
 | 4 — Active Directory and DNS | Complete | DC promotion, DNS, domain join and core services verified |
 | 5 — Identity, file services and GPO | Complete | AD/JML and GPO automation validated; SMB permissions tested (share provisioning remains manual) |
-| 6 — Operations and recovery | Not started | — |
+| 6 — Monitoring and operational checks | Complete | Zabbix host, VM, filesystem, service-trigger and dashboard monitoring validated; security follow-ups documented |
 | 7 — Release | Not started | — |
 
+
+## 2027-01-02 — Phase 6: Operational checks and Zabbix monitoring
+
+**Status:** Monitoring implementation validated. Selected non-critical lab alerts and security-hardening tasks remain open.
+
+### Implemented and verified
+
+- Deployed ZABBIX01 manually on Ubuntu Server with Zabbix Server 8.0.1, PostgreSQL, Nginx and Zabbix Agent 2. Validated agent metrics and filesystem discovery.
+- Installed Zabbix Agent 2 on DC01 and FS01 using active checks. Verified live Windows CPU, memory, uptime, filesystem and agent-health data.
+- Confirmed discovered Windows service monitoring items and triggers for NTDS, DNS and Netlogon (DC01), and LanmanServer and Netlogon (FS01).
+- Connected Proxmox VE through the official HTTP template using a dedicated **read-only** PVEAuditor API identity. Validated host metrics, NVMe SMART status, both Proxmox storage resources, and four discovered QEMU VMs (three running, one stopped template).
+- Diagnosed and corrected Zabbix Server's initial PostgreSQL authentication configuration and the Proxmox collector's initial TLS verification error. Manual and scheduled resource collection subsequently returned correct VM inventory and counts.
+- Created the **Windows Infrastructure Lab — Overview** dashboard with live availability, active alerts, guest resources, hypervisor resources, storage utilisation and running VM count.
+- Tested an on-demand Windows health-check utility on both Windows servers; it is intentionally **not scheduled**. Source publication requires separate review.
+
+### Agreed scope and limitations
+
+- Backups, restores, failure simulations and scheduled PowerShell health-check execution are **excluded** from the current project scope.
+- Memory-pressure warnings, the powered-off template's guest-agent warning, TPM/Secure Boot advisories, available updates and some non-critical discovered-service alerts remain accepted and visible. These are not presented as resolved.
+- Proxmox's initial monitoring setup temporarily disables TLS certificate validation. Trusted CA verification remains a hardening task. The monitoring token retains audit permissions and is not elevated to `Sys.Modify` for USB device inventory.
+- The FS01 second data disk and ZABBIX01 guest were configured manually; infrastructure management is not claimed as fully automated end-to-end.
+
+**Evidence:** [Full Zabbix dashboard with active alerts](images/zabbix-monitoring-overview.png).
