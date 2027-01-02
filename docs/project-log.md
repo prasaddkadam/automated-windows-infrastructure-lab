@@ -120,7 +120,7 @@
 | 4 — Active Directory and DNS | Complete | DC promotion, DNS, domain join and core services verified |
 | 5 — Identity, file services and GPO | Complete | AD/JML and GPO automation validated; SMB permissions tested (share provisioning remains manual) |
 | 6 — Monitoring and operational checks | Complete | Zabbix host, VM, filesystem, service-trigger and dashboard monitoring validated; security follow-ups documented |
-| 7 — Release | Not started | — |
+| 7 — Release | Complete | Acceptance checks passed; v1.0.0 published 2027-01-02 and tag verified |
 
 
 ## 2027-01-02 — Phase 6: Operational checks and Zabbix monitoring
@@ -148,7 +148,7 @@
 
 ## 2027-01-02 — Phase 7: Release acceptance review
 
-**Status:** Technical acceptance checks passed within the defined lab scope. `v1.0.0` release tag and GitHub release **not yet published**.
+**Status:** Technical acceptance checks passed within the defined lab scope; release subsequently published on 2 January 2027. See the publication record below.
 
 - Terraform `1.17.2` and `bpg/proxmox` `0.111.1` validated successfully. The live plan refreshed the template and two Windows guests; **No changes**, exit code `0`.
 - DC01 on-demand Windows health check: **8 PASS, 0 WARN, 0 FAIL**, exit `0`. Core AD DS/DNS/KDC/Netlogon services, SYSVOL and NETLOGON shares, DNS SRV lookup and C: volume passed.
@@ -157,6 +157,14 @@
 - Repository contains the architecture SVG, original alert-bearing monitoring image, Terraform configuration, AD/JML/GPO scripts, on-demand health-check script and deployment instructions.
 - Outstanding technical hardening includes trusted TLS verification for the Proxmox monitoring integration. Existing lab alerts remain visible and have not been claimed resolved.
 
-**Release controls:** See [v1.0.0 acceptance checklist](release-checklist-v1.0.0.md) and [draft release notes](release-notes-v1.0.0.md). Phase 7 release completion and tag creation are pending approval.
+**Release controls:** See the completed [v1.0.0 acceptance checklist](release-checklist-v1.0.0.md) and [release notes](release-notes-v1.0.0.md). The release was published and the tag verified on 2 January 2027.
 
 **Historical note:** Earlier Phase 5/6 next-step statements and source-publication comments represent their status at the time they were recorded; the on-demand health-check source was subsequently published and backup/recovery exercises were removed from the agreed release scope.
+
+## 2027-01-02 — v1.0.0 publication and post-release documentation review
+
+**Release status:** [v1.0.0](https://github.com/prasaddkadam/automated-windows-infrastructure-lab/releases/tag/v1.0.0) was published on 2 January 2027 at 06:19 UTC as a stable GitHub release (not draft or pre-release). The tag was independently verified to point to commit `957cc2114a4c1406ace699875ede985d224cc887`.
+
+- Phase 7 is complete within the agreed scope; Terraform no-drift, DC01/FS01 diagnostics, Zabbix telemetry and publication checks are recorded above and in the acceptance checklist.
+- Post-release updates on `main` correct previously stale draft/pending wording in the README, release notes, acceptance checklist and project log. These documentation corrections do **not** move the `v1.0.0` tag or change the published release snapshot.
+- Accepted advisories, manually managed components and the Proxmox monitoring TLS hardening follow-up remain documented.

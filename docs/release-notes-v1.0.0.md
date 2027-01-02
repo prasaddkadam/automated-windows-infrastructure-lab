@@ -1,6 +1,6 @@
 # Automated Windows Infrastructure Lab — v1.0.0
 
-**Release status: DRAFT — not published or tagged.**
+**Release status: Published 2 January 2027.** Tag: [`v1.0.0`](https://github.com/prasaddkadam/automated-windows-infrastructure-lab/releases/tag/v1.0.0) · Tagged commit: `957cc2114a4c1406ace699875ede985d224cc887`.
 
 The first documented release of a single-node Windows infrastructure lab built on Proxmox VE, Terraform, Windows Server 2025 and PowerShell, with Zabbix infrastructure monitoring.
 

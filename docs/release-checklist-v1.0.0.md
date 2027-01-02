@@ -1,6 +1,6 @@
 # v1.0.0 release acceptance checklist
 
-**Status:** Evidence reviewed; publication of the release tag is pending explicit approval.  
+**Status:** Acceptance verified and `v1.0.0` officially published on 2 January 2027.  
 **Baseline reviewed:** `main` at `b77544d5ce820612b25837f218b5348138aee94b` (2027-01-02).
 
 This checklist separates historical milestones, newly supplied live validation, and accepted limitations. A `PASS` indicates a demonstrated check within the defined lab scope, **not** production readiness.
@@ -15,7 +15,7 @@ This checklist separates historical milestones, newly supplied live validation, 
 | 6 | Group Policy application | Member-server baseline application verified in Phase 5; GPO script published | PASS (historical) |
 | 7 | Read-only health validation with results | DC01: 8 PASS / 0 WARN / 0 FAIL / exit 0. FS01: 5 PASS / 1 WARN / 0 FAIL / exit 1 | PASS with accepted warning |
 | 8 | Zabbix telemetry, discovery and visible alerts | Screenshot: 3/3 monitored agent hosts available, 3 running VMs; DC01 and FS01 CPU/memory; FS01 data-disk usage; Proxmox CPU/memory/storage metrics and active alerts | PASS |
-| 9 | Source/docs/screenshot sanitisation and release publication | GitHub source and links reviewed; published SVG and screenshot exist. Release notes drafted. `v1.0.0` tag/release **not yet created** | PENDING RELEASE APPROVAL |
+| 9 | Source/docs/screenshot sanitisation and release publication | GitHub source and links reviewed; published SVG and screenshot exist. [`v1.0.0`](https://github.com/prasaddkadam/automated-windows-infrastructure-lab/releases/tag/v1.0.0) published 2027-01-02 and verified at commit `957cc21` | PASS |
 
 ## Detailed live evidence (2027-01-02)
 
@@ -47,8 +47,8 @@ This checklist separates historical milestones, newly supplied live validation, 
 
 ## Release decision
 
-All technical acceptance criteria have documented evidence, including current Terraform and operational telemetry. Criterion 9 remains **pending until the release is explicitly approved, tagged, published and checked**.
+All nine acceptance criteria have documented evidence within the defined lab scope, including the completed and verified `v1.0.0` release. The original tag points to commit `957cc2114a4c1406ace699875ede985d224cc887` and remains unchanged.
 
-Release candidate: `v1.0.0` — `Automated Windows Infrastructure Lab — v1.0.0`.
+**Released:** [Automated Windows Infrastructure Lab — v1.0.0](https://github.com/prasaddkadam/automated-windows-infrastructure-lab/releases/tag/v1.0.0) on 2 January 2027.
 
-Do not perform a release on the basis of this checklist alone; obtain final approval for the immutable tag.
+Post-release documentation improvements on `main` do not alter the tagged `v1.0.0` contents; a new version would be required for an updated immutable release snapshot.

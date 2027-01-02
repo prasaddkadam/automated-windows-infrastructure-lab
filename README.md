@@ -78,4 +78,4 @@ The read-only [Windows server health-check script](powershell/validation/Test-La
 
 ## Release verification
 
-The [v1.0.0 acceptance checklist](docs/release-checklist-v1.0.0.md) records verification evidence and accepted lab limitations. The [draft release notes](docs/release-notes-v1.0.0.md) summarise the intended release. **The GitHub release tag is not yet published.**
+The [v1.0.0 acceptance checklist](docs/release-checklist-v1.0.0.md) records verification evidence and accepted lab limitations. The [v1.0.0 release notes](docs/release-notes-v1.0.0.md) summarise the completed milestone. **Version [v1.0.0](https://github.com/prasaddkadam/automated-windows-infrastructure-lab/releases/tag/v1.0.0) was published on 2 January 2027** from commit `957cc21`. Later documentation corrections on `main` do not modify that immutable release snapshot.
