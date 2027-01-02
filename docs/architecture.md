@@ -23,18 +23,18 @@ The baseline has no dedicated automation server, cluster, Ceph storage, Kubernet
 6. DC01 and FS01 Zabbix Agent 2 active checks to ZABBIX01: guest resource, filesystem and service-state monitoring.
 7. ZABBIX01 local agent: Ubuntu CPU, memory and filesystem checks.
 
-## Resource planning
+## Deployed resource allocation and constraints
 
 | Component | vCPU | Memory | Virtual disk |
 |---|---:|---:|---:|
 | DC01 | 2 | 4 GiB | 55 GiB |
-| FS01 | 2 | 4 GiB | 65 GiB |
+| FS01 | 2 | 4 GiB | 55 GiB OS + 20 GiB manually attached data disk |
 | ZABBIX01 | 2 | 4 GiB | 30 GiB |
-| CLIENT01 (optional) | 2 | 4 GiB | To be sized after verification |
+| CLIENT01 (optional, not deployed) | 2 | 4 GiB (proposed) | Not allocated |
 
-Available physical resources, subject to pre-installation verification: approximately **32 GiB memory and 256 GB nominal internal NVMe**. Keep a host memory budget and adequate physical free space. Decide on a Windows image/template and its additional disk consumption only after checking installed storage capacity and actual thin-pool behaviour.
+The deployed single-node Proxmox host has approximately **32 GiB RAM and 256 GB nominal internal NVMe**. The Windows Server 2025 generalised baseline (VM100) is retained as a powered-off template. The virtual disk allocations shown above are logical allocations, not equivalent to physically consumed thin-provisioned space. Monitor resource headroom and actual allocation before adding guests.
 
-**Storage design:** ext4/LVM-thin for the single internal drive; local directory storage for supported file content and local-lvm for VM volumes, subject to checking the installer layout. Do not treat provisioned virtual disk capacity as physical free space. Avoid sustained snapshots on a nearly full disk.
+**Deployed storage:** Proxmox uses the ext4/LVM-thin layout, with `local` directory storage and `local-lvm` thin-provisioned VM volumes. FS01 has a separate 20 GiB data disk attached and configured manually; Terraform intentionally ignores disk changes on FS01. Avoid sustained snapshots on a nearly full disk. ZABBIX01 was created manually rather than through Terraform.
 
 ## Network design
 
@@ -44,11 +44,11 @@ Available physical resources, subject to pre-installation verification: approxim
 - Existing home router continues handling LAN DHCP and gateway routing.
 - No competing DHCP service or changes to household DNS defaults.
 - No internet-facing Proxmox UI, WinRM or SMB administration endpoints.
-- The lab domain name and IP range remain private and will be selected before deployment. Public examples should use reserved documentation names and addresses only.
+- Lab DNS and IP configuration are deployed but intentionally omitted from the public repository. Public examples must use reserved documentation names and addresses only.
 
-This initial bridged design trades stronger network isolation for simpler management. Reassess isolation if the home network or failure simulations make it necessary.
+This initial bridged design trades stronger network isolation for simpler management. Reassess isolation when introducing untrusted devices, additional exposed services or more sensitive workloads.
 
-## Deployment and recovery boundaries
+## Deployment and operations boundaries
 
 - Start from a clean, non-domain-joined Windows Server baseline; generalise before templating. Do not use a promoted domain controller as a general-purpose template.
 - Separate provisioning of VMs from guest-side promotion/domain configuration.
@@ -62,7 +62,7 @@ This initial bridged design trades stronger network isolation for simpler manage
 |---|---|
 | Host network/driver instability | Check interface identity, kernel messages and sustained connectivity before domain deployment |
 | Single NVMe capacity exhaustion | Monitor actual thin-pool allocation and free space, remove disposable artefacts |
-| Host installation data loss | Confirm ESXi can be erased; verify recovery/installation media before formatting |
+| Host reinstallation/data loss | This single-node lab has no demonstrated recovery procedure; installation or migration must be planned separately |
 | DNS misconfiguration affects household devices | Retain router DHCP/DNS settings; configure lab members explicitly |
 | Terraform destructive change | Review every plan; isolate tests; prevent accidental persistent-VM destroy |
 | Public repo leaks credentials/state/identifiers | Ignore local state, secrets and values; inspect Git diff and SVG content before commits |
@@ -80,6 +80,6 @@ All the following must have evidence before v1.0.0:
 6. At least one Group Policy application is confirmed and troubleshot if necessary.
 7. Health/configuration validation produces meaningful pass/fail/error evidence.
 8. Zabbix collects and displays hypervisor, Windows, Linux, virtual-machine and key-service monitoring data; expected lab alerts and security limitations are documented.
-9. Documentation, diagrams and sample output are reviewed and sanitised; release tag `v1.0.0` is published.
+9. Documentation, diagrams and sample output are reviewed and sanitised. Create the `v1.0.0` release tag only after the release acceptance audit is approved.
 
 Optional CLIENT01, Ansible, Packer, DSC, and additional infrastructure are outside the mandatory completion criteria.

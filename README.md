@@ -6,7 +6,7 @@ A hands-on, single-node infrastructure engineering lab for provisioning, adminis
 
 ## Objectives
 
-- Operate a standalone Proxmox VE host with documented networking, storage, access control, and recovery procedures.
+- Operate a standalone Proxmox VE host with documented networking, storage, scoped access control and monitoring.
 - Provision and manage Windows Server VMs reproducibly through Terraform.
 - Configure AD DS, integrated DNS, a domain-joined member server, SMB shares, and Group Policy using PowerShell where appropriate.
 - Automate basic user/group/OU administration and joiner–mover–leaver (JML) test scenarios.
@@ -19,15 +19,19 @@ A hands-on, single-node infrastructure engineering lab for provisioning, adminis
 | Bare Metal Host | Standalone Proxmox VE node | Shared physical resources |
 | Management Workstation | Terraform, PowerShell, Git and documentation | Separate Windows workstation |
 | DC01 | Windows Server domain controller and DNS | 2 vCPU, 4 GiB RAM, 55 GiB virtual disk |
-| FS01 | Windows Server member server and SMB file services | 2 vCPU, 4 GiB RAM, 65 GiB virtual disk |
+| FS01 | Windows Server member server and SMB file services | 2 vCPU, 4 GiB RAM, 55 GiB OS disk + 20 GiB data disk |
 | ZABBIX01 | Ubuntu Server monitoring VM (manually provisioned) | 2 vCPU, 4 GiB RAM, 30 GiB virtual disk |
 | CLIENT01 | Optional domain-joined test client | Provisioned when sufficient resources are available |
 
-Resource allocations are design targets and must be validated against actual utilisation. VM virtual-disk sizes are not the same as physical space consumed on thin-provisioned storage. Exact addresses, host identifiers, credentials, and hardware inventory are excluded from this public repository.
+Resource allocations describe the deployed lab configuration and are monitored for actual utilisation. VM virtual-disk sizes are not the same as physical space consumed on thin-provisioned storage. Exact addresses, host identifiers, credentials, and hardware inventory are excluded from this public repository.
 
 ## Automation boundaries
 
 **Terraform** provisions and manages Proxmox virtual resources. **PowerShell** configures Windows and its infrastructure roles. The management workstation runs both tools initially; a dedicated automation VM is not required.
+
+## Deployment and usage
+
+Follow the [deployment and usage guide](docs/deployment-guide.md) for Terraform configuration, Windows PowerShell scripts, validation commands, manual steps and operational limitations. This is a hybrid manual/automated lab, not an unattended end-to-end deployment.
 
 ## Roadmap
 
@@ -67,6 +71,7 @@ The read-only [Windows server health-check script](powershell/validation/Test-La
 
 ## Documentation
 
+- [Deployment and usage guide](docs/deployment-guide.md)
 - [Architecture, resource assumptions, and acceptance criteria](docs/architecture.md)
 - [Design decisions and project conventions](docs/design-decisions.md)
 - [Project log and milestone status](docs/project-log.md)
