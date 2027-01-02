@@ -75,3 +75,7 @@ The read-only [Windows server health-check script](powershell/validation/Test-La
 - [Architecture, resource assumptions, and acceptance criteria](docs/architecture.md)
 - [Design decisions and project conventions](docs/design-decisions.md)
 - [Project log and milestone status](docs/project-log.md)
+
+## Release verification
+
+The [v1.0.0 acceptance checklist](docs/release-checklist-v1.0.0.md) records verification evidence and accepted lab limitations. The [draft release notes](docs/release-notes-v1.0.0.md) summarise the intended release. **The GitHub release tag is not yet published.**

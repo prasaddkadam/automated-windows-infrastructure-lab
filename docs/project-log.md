@@ -145,3 +145,18 @@
 - The FS01 second data disk and ZABBIX01 guest were configured manually; infrastructure management is not claimed as fully automated end-to-end.
 
 **Evidence:** [Full Zabbix dashboard with active alerts](images/zabbix-monitoring-overview.png).
+
+## 2027-01-02 — Phase 7: Release acceptance review
+
+**Status:** Technical acceptance checks passed within the defined lab scope. `v1.0.0` release tag and GitHub release **not yet published**.
+
+- Terraform `1.17.2` and `bpg/proxmox` `0.111.1` validated successfully. The live plan refreshed the template and two Windows guests; **No changes**, exit code `0`.
+- DC01 on-demand Windows health check: **8 PASS, 0 WARN, 0 FAIL**, exit `0`. Core AD DS/DNS/KDC/Netlogon services, SYSVOL and NETLOGON shares, DNS SRV lookup and C: volume passed.
+- FS01 on-demand Windows health check: **5 PASS, 1 WARN, 0 FAIL**, exit `1`. Domain secure channel, SMB Server, `LabData` share and both volumes passed; Secure Boot disabled is accepted as a lab advisory.
+- Current Zabbix overview: **3/3 agent hosts available**, **3 running VMs**, live guest and hypervisor CPU/memory/storage data, and working alert evaluation. The powered-off Windows baseline remains intentionally stopped.
+- Repository contains the architecture SVG, original alert-bearing monitoring image, Terraform configuration, AD/JML/GPO scripts, on-demand health-check script and deployment instructions.
+- Outstanding technical hardening includes trusted TLS verification for the Proxmox monitoring integration. Existing lab alerts remain visible and have not been claimed resolved.
+
+**Release controls:** See [v1.0.0 acceptance checklist](release-checklist-v1.0.0.md) and [draft release notes](release-notes-v1.0.0.md). Phase 7 release completion and tag creation are pending approval.
+
+**Historical note:** Earlier Phase 5/6 next-step statements and source-publication comments represent their status at the time they were recorded; the on-demand health-check source was subsequently published and backup/recovery exercises were removed from the agreed release scope.
