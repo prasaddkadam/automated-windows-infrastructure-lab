@@ -1,6 +1,6 @@
 # Automated Windows Infrastructure Lab
 
-A hands-on, single-node infrastructure engineering lab for provisioning, administering, validating, and monitoring Windows Server infrastructure using **Proxmox VE**, **Terraform**, **PowerShell**, **Active Directory**, and **DNS**.
+A hands-on, single-node infrastructure engineering lab for provisioning, administering, validating, and monitoring Windows Server infrastructure using **Proxmox VE**, **Terraform**, **PowerShell**, **Active Directory**, **DNS**, and **Zabbix**.
 
 ![Infrastructure architecture](docs/diagrams/infrastructure-architecture.svg)
 
